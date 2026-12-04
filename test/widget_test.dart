@@ -35,5 +35,17 @@ void main() {
     expect(find.byType(MovieListing), findsOneWidget);
     expect(find.text('Dune: Part Three'), findsOneWidget);
     expect(find.text('£12.00'), findsOneWidget);
+
+    final body = tester.getRect(
+      find
+          .ancestor(
+            of: find.text('Add to basket'),
+            matching: find.byType(Center),
+          )
+          .last,
+    );
+    final contentTop = tester.getRect(find.text('Dune: Part Three')).top;
+    final contentBottom = tester.getRect(find.text('Add to basket')).bottom;
+    expect((contentTop + contentBottom) / 2, closeTo(body.center.dy, 24));
   });
 }
