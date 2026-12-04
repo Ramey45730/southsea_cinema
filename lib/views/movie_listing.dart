@@ -23,6 +23,9 @@ class _MovieListingState extends State<MovieListing> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(appTitle),
+      ),
       drawer: const NavDrawer(),
       body: Center(
         child: Column(

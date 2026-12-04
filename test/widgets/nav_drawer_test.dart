@@ -7,7 +7,7 @@ void main() {
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
 
-    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Basket'));
     await tester.pumpAndSettle();
@@ -15,7 +15,7 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Settings'));
     await tester.pumpAndSettle();
