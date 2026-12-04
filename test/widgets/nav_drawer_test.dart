@@ -6,6 +6,7 @@ void main() {
   testWidgets('My Basket and My Settings open their named routes',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
