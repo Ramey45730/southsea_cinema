@@ -21,6 +21,7 @@ void main() {
 
   testWidgets('Basic app loading test', (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
     expect(find.text('Welcome to Southsea Cinema'), findsOneWidget);
     expect(find.byType(MovieCard), findsNWidgets(2));
     expect(find.text('Clayface'), findsOneWidget);

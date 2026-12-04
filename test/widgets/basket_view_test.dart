@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
+import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
-import 'package:southsea_cinema/repositories/movie_repository.dart';
+import 'package:southsea_cinema/views/basket_view.dart';
 
 void main() {
   setUp(() {
@@ -16,6 +17,7 @@ void main() {
   testWidgets('a booking appears in the basket and can be removed',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Dune: Part Three'));
     await tester.pumpAndSettle();
@@ -38,14 +40,27 @@ void main() {
 
   testWidgets('shows the combined total and can clear all tickets',
       (WidgetTester tester) async {
-    final movies = MovieRepository().getMovies();
-    BasketRepository.instance.addTickets(movies[0], quantity: 2);
-    BasketRepository.instance.addTickets(movies[1]);
+    BasketRepository.instance.addTickets(
+      const Movie(
+        id: 'movie_001',
+        title: 'Clayface',
+        description: 'A dark thriller.',
+        imagePath: 'assets/images/clayface.jpeg',
+        price: 10.50,
+      ),
+      quantity: 2,
+    );
+    BasketRepository.instance.addTickets(
+      const Movie(
+        id: 'movie_002',
+        title: 'Dune: Part Three',
+        description: 'An epic adventure.',
+        imagePath: 'assets/images/dune3.jpg',
+        price: 12.00,
+      ),
+    );
 
-    await tester.pumpWidget(const SouthseaCinemaApp());
-    await tester.tap(find.byIcon(Icons.menu));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('My Basket'));
+    await tester.pumpWidget(const MaterialApp(home: BasketView()));
     await tester.pumpAndSettle();
 
     expect(find.text('2 × £10.50'), findsOneWidget);

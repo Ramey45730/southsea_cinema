@@ -19,6 +19,41 @@ void main() {
       expect(movie.price, 10.5);
     });
 
+    test('fromJson reads every field and a whole-pound price', () {
+      final movie = Movie.fromJson({
+        'id': 'movie_003',
+        'title': 'Test Film',
+        'description': 'A test description.',
+        'imagePath': 'assets/images/test.jpg',
+        'price': 10,
+      });
+
+      expect(movie.id, 'movie_003');
+      expect(movie.title, 'Test Film');
+      expect(movie.description, 'A test description.');
+      expect(movie.imagePath, 'assets/images/test.jpg');
+      expect(movie.price, 10.0);
+      expect(movie.formattedPrice, '£10.00');
+    });
+
+    test('toJson writes every field', () {
+      const movie = Movie(
+        id: 'movie_004',
+        title: 'Another Test Film',
+        description: 'Another test description.',
+        imagePath: 'assets/images/another.jpg',
+        price: 12.5,
+      );
+
+      expect(movie.toJson(), {
+        'id': 'movie_004',
+        'title': 'Another Test Film',
+        'description': 'Another test description.',
+        'imagePath': 'assets/images/another.jpg',
+        'price': 12.5,
+      });
+    });
+
     group('formattedPrice', () {
       test('formats whole-pound prices with two decimal places', () {
         const movie = Movie(

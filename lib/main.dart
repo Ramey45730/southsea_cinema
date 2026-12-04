@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
+import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
@@ -35,12 +36,73 @@ class SouthseaCinemaApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => const HomeView(),
-        '/listing': (context) => MovieListing(
-              movie: MovieRepository().getMovies().first,
-            ),
+        '/listing': (context) => const _FirstMovieListingView(),
         '/basket': (context) => const BasketView(),
         '/settings': (context) => const _PlaceholderPage(title: 'Settings'),
       },
+    );
+  }
+}
+
+class _FirstMovieListingView extends StatefulWidget {
+  const _FirstMovieListingView();
+
+  @override
+  State<_FirstMovieListingView> createState() => _FirstMovieListingViewState();
+}
+
+class _FirstMovieListingViewState extends State<_FirstMovieListingView> {
+  late final Future<List<Movie>> _moviesFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _moviesFuture = MovieRepository().loadMoviesFromAsset();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<Movie>>(
+      future: _moviesFuture,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _MovieRouteMessage(
+            message: 'Unable to load movies: ${snapshot.error}',
+          );
+        }
+        if (!snapshot.hasData) {
+          return const _MovieRouteMessage(
+            message: '',
+            loading: true,
+          );
+        }
+
+        final movies = snapshot.data!;
+        if (movies.isEmpty) {
+          return const _MovieRouteMessage(message: 'No movies available.');
+        }
+        return MovieListing(movie: movies.first);
+      },
+    );
+  }
+}
+
+class _MovieRouteMessage extends StatelessWidget {
+  final String message;
+  final bool loading;
+
+  const _MovieRouteMessage({
+    required this.message,
+    this.loading = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text(appTitle)),
+      body: Center(
+        child: loading ? const CircularProgressIndicator() : Text(message),
+      ),
     );
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('MovieRepository', () {
     late MovieRepository repository;
 
@@ -9,9 +11,9 @@ void main() {
       repository = MovieRepository();
     });
 
-    group('getMovies', () {
-      test('returns the mock movies with their expected details', () {
-        final movies = repository.getMovies();
+    group('loadMoviesFromAsset', () {
+      test('reads every film from the JSON asset', () async {
+        final movies = await repository.loadMoviesFromAsset();
 
         expect(movies, hasLength(2));
         expect(movies[0].id, 'movie_001');
@@ -31,19 +33,6 @@ void main() {
         );
         expect(movies[1].imagePath, 'assets/images/dune3.jpg');
         expect(movies[1].price, 12.00);
-      });
-    });
-
-    group('getMovieById', () {
-      test('returns the movie with the matching ID', () {
-        final movie = repository.getMovieById('movie_002');
-
-        expect(movie, isNotNull);
-        expect(movie!.title, 'Dune: Part Three');
-      });
-
-      test('returns null when the ID is not found', () {
-        expect(repository.getMovieById('missing'), isNull);
       });
     });
   });
