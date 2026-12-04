@@ -38,10 +38,27 @@ class SouthseaCinemaApp extends StatelessWidget {
         '/listing': (context) => MovieListing(
               movie: MovieRepository().getMovies().first,
             ),
+        '/basket': (context) => const _PlaceholderPage(title: 'Basket'),
+        '/settings': (context) => const _PlaceholderPage(title: 'Settings'),
       },
     );
   }
 }
+
+class _PlaceholderPage extends StatelessWidget {
+  final String title;
+
+  const _PlaceholderPage({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: Center(child: Text(title)),
+    );
+  }
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
