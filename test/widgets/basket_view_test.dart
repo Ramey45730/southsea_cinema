@@ -14,12 +14,14 @@ void main() {
     BasketRepository.instance.clear();
   });
 
-  testWidgets('a booking appears in the basket and can be removed',
+  testWidgets('JSON-loaded tickets can be removed and checked out',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Dune: Part Three'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to basket'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add to basket'));
     await tester.pumpAndSettle();
@@ -30,12 +32,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dune: Part Three'), findsOneWidget);
-    expect(find.text('1 × £12.00'), findsOneWidget);
-    expect(find.text('£12.00'), findsNWidgets(2));
+    expect(find.text('2 × £12.00'), findsOneWidget);
+    expect(find.text('£24.00'), findsNWidgets(2));
 
     await tester.tap(find.byTooltip('Remove one Dune: Part Three ticket'));
     await tester.pumpAndSettle();
+
+    expect(find.text('1 × £12.00'), findsOneWidget);
+    expect(find.text('£12.00'), findsNWidgets(2));
+
+    await tester.tap(find.text('Checkout'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Your basket is empty'), findsOneWidget);
+    expect(find.text('Checkout complete'), findsOneWidget);
+    expect(BasketRepository.instance.contents, isEmpty);
+    expect(BasketRepository.instance.total, 0);
   });
 
   testWidgets('shows the combined total and can clear all tickets',

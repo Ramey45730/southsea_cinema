@@ -14,6 +14,13 @@ class BasketView extends StatefulWidget {
 class _BasketViewState extends State<BasketView> {
   final BasketRepository _basket = BasketRepository.instance;
 
+  void _checkout() {
+    setState(_basket.clear);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Checkout complete')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final contents = _basket.contents;
@@ -100,6 +107,11 @@ class _BasketViewState extends State<BasketView> {
                         onPressed: () {
                           setState(_basket.clear);
                         },
+                      ),
+                      const SizedBox(height: 8),
+                      PrimaryButton(
+                        label: 'Checkout',
+                        onPressed: _checkout,
                       ),
                     ],
                   ),
