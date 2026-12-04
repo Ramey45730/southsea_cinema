@@ -11,10 +11,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Basket'));
     await tester.pumpAndSettle();
-    expect(find.text('Basket'), findsNWidgets(2));
+    expect(find.text('My Basket'), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Settings'));

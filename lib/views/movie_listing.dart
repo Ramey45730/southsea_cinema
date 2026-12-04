@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
@@ -19,6 +20,7 @@ class MovieListing extends StatefulWidget {
 class _MovieListingState extends State<MovieListing> {
   int _ticketQuantity = 1;
   String _bookingMessage = '';
+  final BasketRepository _basket = BasketRepository.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +70,19 @@ class _MovieListingState extends State<MovieListing> {
             ),
             const SizedBox(height: 18),
             PrimaryButton(
-              label: 'Add to order',
-              onPressed: () => setState(() => _bookingMessage =
-                  'Added $_ticketQuantity tickets to the order'),
+              label: 'Add to basket',
+              onPressed: () {
+                setState(() {
+                  _basket.addTickets(
+                    widget.movie,
+                    quantity: _ticketQuantity,
+                  );
+                  final ticketLabel =
+                      _ticketQuantity == 1 ? 'ticket' : 'tickets';
+                  _bookingMessage =
+                      'Added $_ticketQuantity $ticketLabel to your basket';
+                });
+              },
             ),
             const SizedBox(height: 12),
             Text(

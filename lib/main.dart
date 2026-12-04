@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/views/basket_view.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
@@ -31,14 +32,13 @@ class SouthseaCinemaApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-
       initialRoute: '/',
       routes: {
         '/': (context) => const HomeView(),
         '/listing': (context) => MovieListing(
               movie: MovieRepository().getMovies().first,
             ),
-        '/basket': (context) => const _PlaceholderPage(title: 'Basket'),
+        '/basket': (context) => const BasketView(),
         '/settings': (context) => const _PlaceholderPage(title: 'Settings'),
       },
     );
